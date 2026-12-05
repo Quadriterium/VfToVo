@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>VfToVo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="VfToVo.ico" />
+    <!-- FFmpeg n'est pas versionne : lancer Get-FFmpeg.ps1 ou placer ffmpeg.exe et ffprobe.exe dans ffmpeg\. -->
+    <None Include="ffmpeg\*.exe;ffmpeg\*.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckFFmpeg" BeforeTargets="Build">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\ffmpeg\ffmpeg.exe') Or !Exists('$(MSBuildProjectDirectory)\ffmpeg\ffprobe.exe')"
+           Text="FFmpeg manquant : lancez .\Get-FFmpeg.ps1, ou placez ffmpeg.exe et ffprobe.exe dans le dossier ffmpeg\ du projet." />
+  </Target>
+</Project>

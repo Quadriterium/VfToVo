@@ -1,0 +1,19 @@
+# Compilation et publication
+bin/
+obj/
+app/
+
+# FFmpeg (environ 200 Mo) : a recuperer avec Get-FFmpeg.ps1, voir README
+ffmpeg/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Films eventuellement poses dans le dossier
+*.mkv
+*.mp4
+*.avi
