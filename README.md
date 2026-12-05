@@ -36,12 +36,21 @@ A la compilation ils sont copies dans `ffmpeg\` a cote de `VfToVo.exe` : aucune 
 
 ### Commande `vftovo` dans PowerShell
 
-Pour appeler `vftovo` depuis n'importe quel dossier, ajouter a son profil (`notepad $PROFILE`),
-en adaptant le chemin du clone :
+Pour appeler `vftovo` depuis n'importe quel dossier, sans ecrire de chemin a la main :
 
-```powershell
-Set-Alias vftovo 'C:\chemin\vers\VfToVo\vftovo.ps1'
-```
+1. Une seule fois, depuis le dossier du clone, enregistrer son emplacement dans la variable
+   d'environnement utilisateur `VFTOVO_HOME` (a refaire seulement si le clone est deplace) :
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable('VFTOVO_HOME', $PWD.Path, 'User')
+   $env:VFTOVO_HOME = $PWD.Path
+   ```
+
+2. Ajouter a son profil (`notepad $PROFILE`) :
+
+   ```powershell
+   if ($env:VFTOVO_HOME) { Set-Alias vftovo (Join-Path $env:VFTOVO_HOME 'vftovo.ps1') }
+   ```
 
 puis recharger le profil :
 
